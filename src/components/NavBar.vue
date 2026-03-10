@@ -2,7 +2,7 @@
 
 </script>
 <template>
-    <v-app-bar color="#A51AA7">
+    <v-app-bar color="#93B865">
         <v-app-bar-title>MacFit Gym</v-app-bar-title>
         <v-btn to="/homepage">Home</v-btn>
         <v-btn to="/login">Login</v-btn>
