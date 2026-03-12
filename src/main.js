@@ -21,6 +21,14 @@ const vuetify = createVuetify({
     ...labsComponents,
   },
   directives,
+  themes: {
+    light: {
+      colors: {
+        primary:'#2f6a87',
+        secondary: '#ea6c36'
+      }
+    }
+  },
   icons: {
     defaultSet: 'mdi', // This is already the default value - only for display purposes
   },

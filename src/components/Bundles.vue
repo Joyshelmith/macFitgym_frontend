@@ -1,4 +1,32 @@
 <script setup>
+import {ref} from 'vue'
+import {useRouter} from "vue-router"
+
+const router = useRouter();
+
+const showBundleDialog = ref(false)
+const isLoggedIn = localStorage.getItem("isLoggedIn")
+const selectedBundle = ref(null)
+const selectedPrice = ref(null)
+
+function showBundle(name, price){
+  if(isLoggedIn){
+    selectedBundle.value = name
+    selectedPrice.value = price
+    showBundleDialog.value = true //open pop up
+  }else{
+    router.push('/login')
+  }
+}
+function subscribe(){
+   const userDetails = JSON.parse(localStorage.getItem('userDetails') || '{}')
+   userDetails.subscription = {
+    name: selectedBundle.value,
+    price: selectedPrice.value
+   }
+   localStorage.setItem('userDetails', JSON.stringify(userDetails))
+   showBundleDialog.value = false 
+  }
 
 </script>
 
@@ -9,7 +37,7 @@
         </v-row>
         <v-row>
             <v-col md="3">
-                <v-card class="d-flex flex-column align-center justify-center text-center">
+                <v-card class="d-flex flex-column align-center justify-center text-center" @click="showBundle" >
                     <v-icon color="#3A4B68" icon="mdi-view-day" size="large" class="mb-4" ></v-icon>
                     <v-card-title color="#3A4B68">Daily Pass</v-card-title>
                     <v-card-text>500 KShs.</v-card-text>
@@ -24,7 +52,7 @@
                 </v-card>
             </v-col>
             <v-col md="3">
-                <v-card class="d-flex flex-column align-center justify-center text-center">
+                <v-card class="d-flex flex-column align-center justify-center text-center" @click="showBundle">
                     <v-icon color="#3A4B68" icon="mdi-numeric-2-circle" size="large" class="mb-4"></v-icon>
                     <v-card-title color="#3A4B68">Two Months</v-card-title>
                     <v-card-text>28,000 KShs.</v-card-text>
@@ -179,5 +207,21 @@
     <v-btn icon="mdi-chevron-right"></v-btn>
   </template>
 </v-list-item>
+ <v-dialog v-model="showBundleDialog" max-width="600" >
+
+      <v-card prepend-icon="mdi-account" title="Subscribe to Bundle" >
+        <v-card-text>
+          You are about to subscribe to {{ selectedBundle }} at {{ selectedPrice }}. Click on the button below to complete payment
+        </v-card-text>
+
+        <v-divider></v-divider>
+
+        <v-card-actions>
+         <v-spacer></v-spacer>
+          <v-btn text="Close" variant="plain" @click="showBundleDialog = false" ></v-btn>
+          <v-btn color="primary" variant="tonal" @click="subscribe()" >Subscribe</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 
 </template>
